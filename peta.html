@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Radar Hujan Indonesia</title>
+    <link href="https://unpkg.com/maplibre-gl@^5.12.0/dist/maplibre-gl.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/peta.css">
+</head>
+
+<body>
+    <div id="map"></div>
+    <div id="notice" role="status"></div>
+
+    <div class="panel">
+        <h3>Radar Hujan</h3>
+        <div class="row">
+            <button class="btn primary" id="play" aria-label="Putar atau jeda animasi">Jeda</button>
+            <button class="btn" id="prev" aria-label="Frame sebelumnya">&lt;</button>
+            <button class="btn" id="next" aria-label="Frame berikutnya">&gt;</button>
+            <select id="speed" aria-label="Kecepatan animasi">
+                <option value="1000">Lambat</option>
+                <option value="600" selected>Normal</option>
+                <option value="300">Cepat</option>
+            </select>
+        </div>
+        <div class="row">
+            <label for="opacity">Opasitas <span id="opacityVal">0.7</span></label>
+            <input type="range" id="opacity" min="0.1" max="1" step="0.1" value="0.7" />
+        </div>
+        <div class="row">
+            <label><input type="checkbox" id="showRadar" checked> Radar</label>
+            <label><input type="checkbox" id="showCoverage"> Cakupan radar</label>
+        </div>
+        <div class="row">
+            <select id="city" aria-label="Pilih kota">
+                <option value="">Pilih kota...</option>
+            </select>
+            <button class="btn" id="locate">Lokasi saya</button>
+        </div>
+        <div id="status" class="small">Memuat data radar...</div>
+        <div class="small">Bukan sumber peringatan resmi. Untuk peringatan dini rujuk BMKG.</div>
+    </div>
+
+    <div id="timeline" role="group" aria-label="Garis waktu radar (WIB)"></div>
+
+    <div class="legend">
+        <strong>Intensitas radar (dBZ)</strong>
+        <div class="legend-bar"></div>
+        <div class="legend-ticks"><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>60</span></div>
+        <div class="legend-note">Skema Universal Blue, RainViewer</div>
+    </div>
+
+    <!-- Urutan pemuatan penting: skrip di bawah memakai variabel dari skrip sebelumnya -->
+    <script src="https://unpkg.com/maplibre-gl@^5.12.0/dist/maplibre-gl.js"></script>
+    <script src="js/config.js"></script>
+    <script src="data/kota.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/peta.js"></script>
+    <script src="js/radar.js"></script>
+    <script src="js/bmkg.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
